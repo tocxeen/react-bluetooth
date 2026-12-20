@@ -42,7 +42,7 @@ export default function Home({ token, printer, onChangePrinter, onOpenCategory }
       });
       // remove all events except 741 and 777 (id may be string or number)
       const allowed = new Set([ '952','1007', '1022']);
-      setEvents(sorted.filter(ev => allowed.has(String(ev.id))));
+      setEvents(sorted.filter(ev => !allowed.has(String(ev.id))));
     } catch (e) {
       setErr(e.message || 'Failed to load events');
     } finally {
